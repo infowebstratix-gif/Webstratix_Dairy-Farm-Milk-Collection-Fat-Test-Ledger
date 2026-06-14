@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>DairyFlow | Milk Collection & Fat Test Ledger</title>
+  <!-- Bootstrap 5 CSS + Icons + Google Fonts + Animate.css -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #fefaf5;
+      color: #2c241a;
+      scroll-behavior: smooth;
+    }
+
+    /* Custom Navbar */
+    .navbar {
+      background: rgba(255, 255, 245, 0.96);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.03);
+      border-bottom: 1px solid #f0e2d0;
+      padding: 0.8rem 0;
+    }
+    .navbar-brand {
+      font-weight: 800;
+      font-size: 1.7rem;
+      letter-spacing: -0.3px;
+      color: #3b2a1f !important;
+    }
+    .navbar-brand i {
+      color: #e67e22;
+      margin-right: 6px;
+    }
+    .nav-btn-group .btn {
+      margin: 0 4px;
+      border-radius: 40px;
+      font-weight: 500;
+      padding: 8px 18px;
+      transition: 0.2s;
+    }
+    .btn-outline-farm {
+      border: 1px solid #d9c6ae;
+      color: #5e3e2b;
+      background: white;
+    }
+    .btn-outline-farm:hover {
+      background: #e67e22;
+      border-color: #e67e22;
+      color: white;
+      transform: translateY(-2px);
+    }
+    .btn-farm {
+      background: #e67e22;
+      border: none;
+      color: white;
+      box-shadow: 0 2px 6px rgba(230,126,34,0.2);
+    }
+    .btn-farm:hover {
+      background: #cf711f;
+      transform: translateY(-2px);
+    }
+
+    /* Hero Carousel with EXACT Cow, Milk, Farmer images */
+    .hero-carousel {
+      margin-top: 76px;
+      border-radius: 0 0 40px 40px;
+      overflow: hidden;
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.12);
+    }
+    .carousel-item {
+      height: 580px;
+      background-size: cover;
+      background-position: center 35%;
+      position: relative;
+    }
+    .carousel-item::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg, #00000030 0%, #1c130b50 100%);
+    }
+    .hero-caption {
+      position: absolute;
+      bottom: 28%;
+      left: 8%;
+      right: 8%;
+      text-align: center;
+      color: white;
+      text-shadow: 0 3px 14px rgba(0,0,0,0.45);
+    }
+    .hero-caption h1 {
+      font-size: 3.3rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+    .hero-caption p {
+      font-size: 1.25rem;
+      font-weight: 500;
+    }
+
+    /* Section titles */
+    .section-title {
+      font-weight: 700;
+      color: #3b2a1f;
+      border-left: 6px solid #e67e22;
+      padding-left: 18px;
+      margin-bottom: 1.8rem;
+    }
+
+    /* Cards */
+    .ledger-card {
+      background: white;
+      border-radius: 32px;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.05);
+      border: none;
+      transition: all 0.25s ease;
+    }
+    .ledger-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 24px 36px -12px rgba(0,0,0,0.12);
+    }
+    .form-label {
+      font-weight: 600;
+      color: #4a3627;
+    }
+    .table-responsive {
+      border-radius: 24px;
+    }
+    .table thead {
+      background: #f4ede5;
+      color: #3e2a1c;
+      font-weight: 600;
+    }
+    .badge-fat {
+      background: #fadbc7;
+      color: #b64926;
+      padding: 6px 12px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+    .total-card {
+      background: #fff6ed;
+      border-radius: 28px;
+      border-left: 5px solid #e67e22;
+    }
+
+    /* Footer */
+    footer {
+      background: #1e2a2e;
+      color: #e9e0d3;
+      margin-top: 4rem;
+      padding-top: 3rem;
+      border-radius: 48px 48px 0 0;
+    }
+    footer a {
+      color: #f0cfaa;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+    footer a:hover {
+      color: #e67e22;
+      transform: translateX(3px);
+      display: inline-block;
+    }
+    .social-icons a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      background: #2f3e42;
+      border-radius: 50%;
+      margin-right: 12px;
+      transition: 0.2s;
+      color: #ffefdb;
+    }
+    .social-icons a:hover {
+      background: #e67e22;
+      color: white;
+      transform: translateY(-4px);
+    }
+    .footer-map iframe {
+      border-radius: 20px;
+      width: 100%;
+      height: 170px;
+      filter: brightness(0.96) contrast(1.02);
+      border: 1px solid #3e554b;
+    }
+
+    @media (max-width: 768px) {
+      .hero-caption h1 {
+        font-size: 1.9rem;
+      }
+      .carousel-item {
+        height: 400px;
+      }
+      .nav-btn-group .btn {
+        padding: 4px 12px;
+        font-size: 0.75rem;
+      }
+    }
+    .stats-icon {
+      font-size: 2rem;
+      color: #e67e22;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navigation Bar -->
+<nav class="navbar navbar-expand-lg fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="#"><i class="fas fa-tachometer-alt"></i> DairyFlow</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarMain">
+      <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#ledger">Milk Ledger</a></li>
+        <li class="nav-item"><a class="nav-link" href="#records">Analytics</a></li>
+        <li class="nav-item"><a class="nav-link" href="#fatGuide">Fat Guide</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Support</a></li>
+      </ul>
+      <div class="nav-btn-group">
+        <button class="btn btn-outline-farm" onclick="alert('➕ Farmer registration will be available soon. Use ledger to add records.')"><i class="fas fa-plus-circle"></i> Add Farmer</button>
+        <button class="btn btn-farm" onclick="document.getElementById('ledger').scrollIntoView({behavior:'smooth'})"><i class="fas fa-tint"></i> Record Milk</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Carousel with EXACT 3 images: Cow in green field, Milk pouring, Farmer with cow -->
+<div id="heroCarousel" class="carousel slide hero-carousel" data-bs-ride="carousel" data-bs-interval="4500">
+  <div class="carousel-indicators">
+    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true"></button>
+    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+  </div>
+  <div class="carousel-inner">
+    <!-- Picture 1: Cow in green field -->
+    <div class="carousel-item active" style="background-image: linear-gradient(105deg, #00000030, #20180e55), url('https://static.vecteezy.com/system/resources/thumbnails/072/892/672/small/farm-fresh-milk-bottle-and-glass-on-a-rustic-wooden-table-with-a-grazing-cow-in-a-sunny-rural-landscape-photo.jpeg'); background-size: cover; background-position: 50% 35%;">
+      <div class="hero-caption animate__animated animate__fadeInUp"><h1>Healthy Cows, Premium Milk</h1><p>Grass-fed dairy | Ethical farming</p></div>
+    </div>
+    <!-- Picture 2: Fresh Milk pouring / milk splashing (pure milk imagery) -->
+    <div class="carousel-item" style="background-image: linear-gradient(105deg, #00000030, #20180e55), url('https://media.istockphoto.com/id/1297005217/photo/farmer-pouring-raw-milk-into-container.jpg?s=612x612&w=0&k=20&c=toiruwu04HHkwnLZhpKEjNPqOHI7Kmut5NMGTFSGm4M='); background-size: cover; background-position: 50% 45%;">
+      <div class="hero-caption animate__animated animate__fadeInUp"><h1>Farm Fresh Milk</h1><p>Accurate lactometer fat test | Fair price</p></div>
+    </div>
+    <!-- Picture 3: Farmer with cow / human farmer caring dairy -->
+    <div class="carousel-item" style="background-image: linear-gradient(105deg, #00000030, #20180e55), url('https://images.squarespace-cdn.com/content/v1/69152be6eeea66486f857830/c397f382-2760-4505-a005-1db2dd321b76/Screenshot+2025-11-23+134144.png'); background-size: cover; background-position: 50% 30%;">
+      <div class="hero-caption animate__animated animate__fadeInUp"><h1>Empowering Dairy Farmers</h1><p>Morning & Evening collection | Digital ledger</p></div>
+    </div>
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
+  <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
+</div>
+
+<!-- Main Content -->
+<main class="container my-5" id="home">
+  <!-- Ledger Entry Section -->
+  <div id="ledger" class="mb-5">
+    <h2 class="section-title"><i class="fas fa-clipboard-list me-2 text-warning"></i> Milk Collection & Fat Test Ledger</h2>
+    <div class="row g-4">
+      <div class="col-lg-5">
+        <div class="ledger-card p-4">
+          <h4 class="fw-semibold mb-3"><i class="fas fa-tractor text-success me-2"></i> New Entry</h4>
+          <form id="milkForm">
+            <div class="mb-3">
+              <label class="form-label"><i class="far fa-user"></i> Farmer Name</label>
+              <input type="text" id="farmerName" class="form-control" placeholder="e.g., Rahim Uddin" required>
+            </div>
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label"><i class="fas fa-sun"></i> Morning (Ltr)</label>
+                <input type="number" step="0.1" id="morningLiters" class="form-control" placeholder="0.0 L" value="0">
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label"><i class="fas fa-moon"></i> Evening (Ltr)</label>
+                <input type="number" step="0.1" id="eveningLiters" class="form-control" placeholder="0.0 L" value="0">
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label"><i class="fas fa-chart-line"></i> Fat Reading (%) - Lactometer</label>
+              <input type="number" step="0.01" id="fatPercent" class="form-control" placeholder="e.g., 4.2 %" value="4.0" required>
+              <div class="form-text">Base fat 3.5% → premium bonus above that.</div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label"><i class="fas fa-coins"></i> Base Price / Litre (BDT)</label>
+              <input type="number" step="0.5" id="basePrice" class="form-control" value="55.0">
+            </div>
+            <button type="submit" class="btn btn-farm w-100 py-2"><i class="fas fa-calculator me-1"></i> Add & Calculate Payment</button>
+          </form>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div class="ledger-card p-4">
+          <div class="d-flex justify-content-between flex-wrap align-items-center">
+            <h4 class="fw-semibold"><i class="fas fa-chart-simple me-2"></i> Today's Transactions</h4>
+            <button class="btn btn-sm btn-outline-farm" id="clearAllBtn"><i class="fas fa-trash-alt"></i> Reset All</button>
+          </div>
+          <div class="table-responsive mt-3">
+            <table class="table table-hover align-middle">
+              <thead>
+                <tr><th>Farmer</th><th>Morning(L)</th><th>Evening(L)</th><th>Total(L)</th><th>Fat (%)</th><th>Payment (BDT)</th><th></th></tr>
+              </thead>
+              <tbody id="ledgerTableBody">
+                <tr><td colspan="7" class="text-center text-muted py-4">✨ No records yet. Add your first milk collection.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="total-card p-3 mt-3 d-flex justify-content-between align-items-center">
+            <span class="fw-bold"><i class="fas fa-hand-holding-usd me-2"></i> Total Due Payment:</span>
+            <span id="totalPaymentSpan" class="fw-bold fs-5" style="color:#e67e22;">0.00 BDT</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fat Guide & Payment Info -->
+  <div id="fatGuide" class="row g-4 mt-2 mb-4">
+    <div class="col-md-6">
+      <div class="ledger-card p-4 h-100">
+        <h4><i class="fas fa-microscope"></i> Lactometer & Fat Quality</h4>
+        <p class="mt-2">Fat percentage directly impacts farmer earnings. <strong>Premium formula:</strong> Base price + (Fat% - 3.5) × 5. Each extra 0.1% fat adds <strong>+0.50 BDT/L</strong>. Accurate lactometer readings ensure fairness and transparency.</p>
+        <div class="bg-warning bg-opacity-10 p-3 rounded-3"><i class="fas fa-lightbulb text-warning"></i> <strong>Pro tip:</strong> Record morning & evening separately to track yield per shift and boost quality.</div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="ledger-card p-4 h-100">
+        <h4><i class="fas fa-file-invoice-dollar"></i> Payment Rule (Live)</h4>
+        <p><strong>Payment = Total Liters × Adjusted Price</strong><br>Adjusted Price = BasePrice + max(0, Fat% - 3.5) × 5<br><span class="text-muted">Example: Fat=4.2%, Base=55 → Bonus = (0.7×5)=3.5 → 58.5/Litre.</span></p>
+        <hr>
+        <div><i class="fas fa-chart-line text-success"></i> Real-time calculation when you add entry.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Analytics & Records Section -->
+  <div id="records" class="mt-4">
+    <div class="ledger-card p-4">
+      <h4 class="section-title" style="border-left-color: #2c7a47;"><i class="fas fa-chart-pie"></i> Collection Analytics</h4>
+      <div class="row text-center">
+        <div class="col-sm-4 mb-3"><div class="p-3 bg-light rounded-4 h-100"><i class="fas fa-percent stats-icon"></i><br><span id="avgFatStat" class="fw-bold fs-4">0.00</span><br>Avg Fat %</div></div>
+        <div class="col-sm-4 mb-3"><div class="p-3 bg-light rounded-4 h-100"><i class="fas fa-faucet stats-icon"></i><br><span id="totalMilkStat" class="fw-bold fs-4">0</span><br>Total Litres</div></div>
+        <div class="col-sm-4 mb-3"><div class="p-3 bg-light rounded-4 h-100"><i class="fas fa-users stats-icon"></i><br><span id="farmerCountStat" class="fw-bold fs-4">0</span><br>Farmers (Entries)</div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- Footer: Contact, map, social links with correct icons/hover -->
+<footer id="contact">
+  <div class="container">
+    <div class="row gy-4 pb-4">
+      <div class="col-lg-4 col-md-6">
+        <h5 class="fw-bold"><i class="fas fa-dharmachakra me-1"></i> DairyFlow</h5>
+        <p>Empowering dairy farmers with smart milk collection, lactometer-based fat testing, and instant digital payments. Trusted by 500+ farms.</p>
+        <div class="social-icons mt-3">
+          <a href="#" target="_blank"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+          <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+          <a href="#" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" target="_blank"><i class="fab fa-github"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <h5>Useful Links</h5>
+        <ul class="list-unstyled">
+          <li><a href="#home"><i class="fas fa-chevron-right me-1"></i> Home</a></li>
+          <li><a href="#ledger"><i class="fas fa-chevron-right me-1"></i> Milk Ledger</a></li>
+          <li><a href="#fatGuide"><i class="fas fa-chevron-right me-1"></i> Fat Test Guide</a></li>
+          <li><a href="#records"><i class="fas fa-chevron-right me-1"></i> Analytics Dashboard</a></li>
+          <li><a href="#" data-bs-toggle="modal" data-bs-target="#supportModal"><i class="fas fa-chevron-right me-1"></i> 24/7 Support</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-5 col-md-12">
+        <h5><i class="fas fa-map-marked-alt"></i> Collection Center</h5>
+        <div class="footer-map">
+          <iframe src="https://maps.google.com/maps?q=Dairy%20Farm%20Hub%20Gazipur&t=&z=13&ie=UTF8&iwloc=&output=embed" title="Dairy farm location map" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+        <p class="mt-2 small"><i class="fas fa-map-marker-alt me-1"></i> Gazipur Sadar, Dhaka - Bangladesh, 1702</p>
+        <p><i class="fas fa-envelope"></i> hello@dairyflow.com  |  <i class="fas fa-phone-alt"></i> +880 1312 345678</p>
+      </div>
+    </div>
+    <hr class="opacity-25">
+    <div class="text-center pb-3 small">&copy; 2026 DairyFlow — Precision Milk Management. All rights reserved.</div>
+  </div>
+</footer>
+
+<!-- Support Modal -->
+<div class="modal fade" id="supportModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header bg-warning-subtle">
+        <h5 class="modal-title"><i class="fas fa-headset"></i> DairyFlow Support</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p><i class="fas fa-envelope text-primary"></i> <strong>Email:</strong> support@dairyflow.com</p>
+        <p><i class="fas fa-phone-alt text-success"></i> <strong>Hotline:</strong> +880 1923 456789 (9AM - 6PM)</p>
+        <p><i class="fab fa-whatsapp"></i> WhatsApp: +880 1700 000 111</p>
+        <hr>
+        <small>We respond within 12 hours for any fat test discrepancy or ledger issues.</small>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-farm" data-bs-dismiss="modal">Got it</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Bootstrap JS + custom -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Ledger data array
+  let collections = [];
+
+  // Helper: price per litre with premium on fat > 3.5%
+  function calculatePricePerLitre(basePrice, fatPercent) {
+    let bonus = 0;
+    if (fatPercent > 3.5) {
+      let extra = fatPercent - 3.5;
+      bonus = extra * 5.0;   // 0.1% -> 0.5 currency
+    }
+    return basePrice + bonus;
+  }
+
+  // escape html
+  function escapeHtml(str) {
+    if(!str) return '';
+    return str.replace(/[&<>]/g, function(m) {
+      if (m === '&') return '&amp;';
+      if (m === '<') return '&lt;';
+      if (m === '>') return '&gt;';
+      return m;
+    });
+  }
+
+  // render table + analytics
+  function renderLedger() {
+    const tbody = document.getElementById('ledgerTableBody');
+    if (!tbody) return;
+
+    if (collections.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="7" class="text-center text-muted py-4">🐄 No milk records. Start adding morning/evening entries.</td></tr>`;
+      document.getElementById('totalPaymentSpan').innerText = '0.00 BDT';
+      document.getElementById('avgFatStat').innerText = '0.00';
+      document.getElementById('totalMilkStat').innerText = '0';
+      document.getElementById('farmerCountStat').innerText = '0';
+      return;
+    }
+
+    let totalPaymentSum = 0;
+    let totalLitersSum = 0;
+    let totalFatSum = 0;
+    let html = '';
+
+    collections.forEach((record, idx) => {
+      const totalLiters = record.morning + record.evening;
+      const pricePerLitreVal = record.pricePerLitre;
+      const paymentAmount = totalLiters * pricePerLitreVal;
+      totalPaymentSum += paymentAmount;
+      totalLitersSum += totalLiters;
+      totalFatSum += record.fatPercent;
+
+      html += `<tr>
+        <td class="fw-semibold">${escapeHtml(record.farmerName)}</td>
+        <td>${record.morning.toFixed(1)} L</td>
+        <td>${record.evening.toFixed(1)} L</td>
+        <td><strong>${totalLiters.toFixed(1)} L</strong></td>
+        <td><span class="badge-fat">${record.fatPercent.toFixed(2)}%</span></td>
+        <td class="text-success fw-semibold">${paymentAmount.toFixed(2)}</td>
+        <td><button class="btn btn-sm btn-outline-danger rounded-circle" onclick="deleteRecord(${idx})"><i class="fas fa-trash-can"></i></button></td>
+      </tr>`;
+    });
+
+    const avgFat = totalFatSum / collections.length;
+    document.getElementById('totalPaymentSpan').innerText = totalPaymentSum.toFixed(2) + ' BDT';
+    document.getElementById('avgFatStat').innerText = avgFat.toFixed(2);
+    document.getElementById('totalMilkStat').innerText = totalLitersSum.toFixed(1);
+    document.getElementById('farmerCountStat').innerText = collections.length;
+    tbody.innerHTML = html;
+  }
+
+  // Add new milk collection
+  function addMilkCollection(event) {
+    event.preventDefault();
+    const farmerName = document.getElementById('farmerName').value.trim();
+    const morning = parseFloat(document.getElementById('morningLiters').value) || 0;
+    const evening = parseFloat(document.getElementById('eveningLiters').value) || 0;
+    let fatPercent = parseFloat(document.getElementById('fatPercent').value);
+    const basePrice = parseFloat(document.getElementById('basePrice').value) || 55.0;
+
+    if (!farmerName) {
+      alert('Please enter farmer name');
+      return;
+    }
+    if (isNaN(fatPercent) || fatPercent < 0) fatPercent = 3.5;
+    if (morning < 0 || evening < 0) {
+      alert('Litres cannot be negative');
+      return;
+    }
+
+    const adjustedPrice = calculatePricePerLitre(basePrice, fatPercent);
+    const newRecord = {
+      id: Date.now(),
+      farmerName: farmerName,
+      morning: morning,
+      evening: evening,
+      fatPercent: fatPercent,
+      basePrice: basePrice,
+      pricePerLitre: adjustedPrice
+    };
+    collections.push(newRecord);
+    renderLedger();
+    // reset form but keep base price value
+    document.getElementById('milkForm').reset();
+    document.getElementById('basePrice').value = basePrice;
+    document.getElementById('farmerName').focus();
+    const btn = document.querySelector('#milkForm button');
+    const originalHtml = btn.innerHTML;
+    btn.innerHTML = '<i class="fas fa-check-circle"></i> Added!';
+    setTimeout(() => { btn.innerHTML = originalHtml; }, 800);
+  }
+
+  // Delete single record
+  window.deleteRecord = function(idx) {
+    if (confirm('Remove this milk entry from ledger?')) {
+      collections.splice(idx, 1);
+      renderLedger();
+    }
+  };
+
+  // Reset all data
+  document.getElementById('clearAllBtn')?.addEventListener('click', () => {
+    if (collections.length === 0) return;
+    if (confirm('⚠️ Reset complete ledger? All milk records will be permanently erased.')) {
+      collections = [];
+      renderLedger();
+    }
+  });
+
+  document.getElementById('milkForm')?.addEventListener('submit', addMilkCollection);
+
+  // Demo data: real farmers with sample entries
+  function initDemoData() {
+    if (collections.length === 0) {
+      collections.push({
+        farmerName: "Abdul Karim",
+        morning: 14.2,
+        evening: 10.5,
+        fatPercent: 4.25,
+        basePrice: 55,
+        pricePerLitre: calculatePricePerLitre(55, 4.25)
+      });
+      collections.push({
+        farmerName: "Rina Akter",
+        morning: 9.3,
+        evening: 8.7,
+        fatPercent: 3.85,
+        basePrice: 55,
+        pricePerLitre: calculatePricePerLitre(55, 3.85)
+      });
+      collections.push({
+        farmerName: "Shahidul Islam",
+        morning: 18.0,
+        evening: 14.2,
+        fatPercent: 4.55,
+        basePrice: 55,
+        pricePerLitre: calculatePricePerLitre(55, 4.55)
+      });
+      renderLedger();
+    }
+  }
+  initDemoData();
+</script>
+</body>
+</html>
